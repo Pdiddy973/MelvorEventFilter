@@ -57,6 +57,14 @@ dotnet build -c Release -p:GameDir="$PWD/refs/game" -p:OutputPath="$PWD/build/"
 
 The Build workflow then builds the mod and attaches `EventFilter-<version>.zip` to the release. It stops with an error if the tag and `<Version>` don't match.
 
+It also uploads the zip to Nexus Mods as a new version of the main file, archives the previous version, sets the mod's version and adds the `CHANGELOG.md` lines for that version. That part needs a one-time setup in the repository's Settings > Secrets and variables > Actions:
+
+- Secret `NEXUSMODS_API_KEY`: a key from [Nexus Mods API keys](https://www.nexusmods.com/settings/api-keys).
+- Variable `NEXUS_MOD_ID`: the number in the mod page's address.
+- Variable `NEXUS_FILE_ID`: the main file's ID, shown under "Advanced" in the mod page's Files tab.
+
+Without `NEXUS_FILE_ID` the Nexus upload is skipped.
+
 </details>
 
 <details>
