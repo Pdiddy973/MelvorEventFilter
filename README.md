@@ -40,6 +40,23 @@ To make a release zip in `dist\`:
 powershell -File package.ps1
 ```
 
+Without the game installed (Linux, macOS or GitHub Actions), build against the stand-in assemblies in `refs/`. They hold only the names the mod uses, with no game code, and give the same DLL:
+
+```bash
+bash refs/build-refs.sh
+dotnet build -c Release -p:GameDir="$PWD/refs/game" -p:OutputPath="$PWD/build/"
+```
+
+</details>
+
+<details>
+<summary>Making a release</summary>
+
+1. Set `<Version>` in `EventFilter.csproj` and add the changes to `CHANGELOG.md`.
+2. Publish a GitHub release with the tag `v<version>`, for example `v1.0.0`.
+
+The Build workflow then builds the mod and attaches `EventFilter-<version>.zip` to the release. It stops with an error if the tag and `<Version>` don't match.
+
 </details>
 
 <details>

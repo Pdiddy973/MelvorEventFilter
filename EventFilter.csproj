@@ -19,6 +19,8 @@
     <!-- Builds straight into the game: mods\EventFilter\EventFilter.dll -->
     <OutputPath Condition="'$(OutputPath)' == ''">$(GameDir)\mods\$(AssemblyName)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- refs\ holds the stand-in assemblies for building without the game; they are separate projects. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);refs\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
