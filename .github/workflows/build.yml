@@ -16,9 +16,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
@@ -34,9 +34,13 @@ jobs:
 
       - name: Check tag matches version
         if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if [ "${{ github.event.release.tag_name }}" != "v${{ steps.version.outputs.version }}" ]; then
-            echo "::error::Release tag ${{ github.event.release.tag_name }} does not match <Version> ${{ steps.version.outputs.version }} in EventFilter.csproj (expected v${{ steps.version.outputs.version }})."
+          # v1.0.0 and V1.0.0 both match 1.0.0.
+          if [ "${TAG#[vV]}" != "$VERSION" ]; then
+            echo "::error::Release tag $TAG does not match <Version> $VERSION in EventFilter.csproj (expected v$VERSION)."
             exit 1
           fi
 
@@ -53,7 +57,7 @@ jobs:
           fi
           echo "zip_name=$zip_name" >> "$GITHUB_ENV"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.zip_name }}
           path: dist/${{ env.zip_name }}
