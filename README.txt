@@ -1,0 +1,38 @@
+Event Filter 1.0.0  -  a mod for Melvor Idle 2
+==============================================
+
+Keeps "(Skill) Stopped - Lack of resources available." out of Recent Events, for every skill. Those
+entries are taken out of the game's event log as they come in, so they are not listed and do not count
+as unread.
+
+REQUIRES
+--------
+Melvor Mod Loader 0.1.3 or newer (install it first).
+
+INSTALL
+-------
+Extract the zip into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local
+files). The mod ends up in mods\EventFilter\EventFilter.dll. Start the game.
+
+HOW TO USE
+----------
+Open Recent Events and press its filter button: under the game's own tick boxes there is one more,
+"Lack of Resources". Unticked (the default), those entries never reach the list. Tick it to let new ones
+through again; the ones already taken out do not come back. The choice is kept in settings.json next to
+the DLL.
+
+The small pop-up the game shows when an action stops is a setting of the game itself (Settings,
+notifications); this mod only changes the Recent Events list.
+
+UNINSTALL
+---------
+Delete the folder mods\EventFilter.
+
+TESTED WITH
+-----------
+Melvor Idle 2 0.11.7 and Melvor Mod Loader 0.3.0.
+
+This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by
+Pdiddy973.
+
+Source and license (MIT): https://github.com/Pdiddy973/MelvorEventFilter

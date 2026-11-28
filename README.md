@@ -1,1 +1,58 @@
-# MelvorEventFilter
+# Event Filter
+
+A mod for Melvor Idle 2 that keeps "*(Skill)* Stopped: Lack of resources available." out of Recent Events, for every skill. It adds a **Lack of Resources** tick box under the game's own ones in the events filter list. The box is unticked by default, which keeps those entries out.
+
+Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
+
+## Install
+
+1. Install Melvor Mod Loader.
+2. Download `EventFilter-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorEventFilter/releases) (or Nexus Mods).
+3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\EventFilter\EventFilter.dll`.
+
+To uninstall, delete `mods\EventFilter`.
+
+<details>
+<summary>How it works</summary>
+
+Every recipe skill (Smithing, Fletching, Cooking, Herblore and the rest) logs the same "Lack of resources available." text when it runs out of materials. Four times a second the mod removes those entries from the game's event log, the same way the game drops entries past its limit of 100. They are not listed, do not count as unread, and do not push other events off the list. Entries that were removed do not come back when the box is ticked. The choice is kept in `mods\EventFilter\settings.json`.
+
+The match uses the game's own text and its translation, so other languages work too. Other stop reasons (Hunting with no trap, for example) still show.
+
+The pop-up the game shows when an action stops has its own switch in the game's notification settings; this mod only changes the Recent Events list.
+
+</details>
+
+<details>
+<summary>Build from source</summary>
+
+Needs the game, Melvor Mod Loader and the .NET 10 SDK.
+
+```powershell
+dotnet build -c Release
+```
+
+The DLL goes straight to `<game>\mods\EventFilter\`. If the game is in another Steam library, add `-p:GameDir="D:\SteamLibrary\steamapps\common\Melvor Idle 2"`. Close the game first, because it locks the DLL.
+
+To make a release zip in `dist\`:
+
+```powershell
+powershell -File package.ps1
+```
+
+</details>
+
+<details>
+<summary>After a game update</summary>
+
+The mod uses a few private parts of the game's event log. If a game update renames them, the mod writes one line to `MelvorModLoader.log` and does nothing, so the game keeps working. Open an issue if that happens.
+
+</details>
+
+## Made with Claude
+
+This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by Pdiddy973.
+
+## License
+
+MIT. Not affiliated with Games by Malcs or Jagex; includes none of the game's files.
