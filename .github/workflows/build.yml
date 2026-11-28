@@ -1,5 +1,6 @@
 # Builds the mod against the stand-in assemblies in refs/ on every push and pull request.
-# When a release is published, it also attaches EventFilter-<version>.zip to that release.
+# When a release is published, it also attaches EventFilter-<version>.zip to that release and, once the
+# NEXUS_FILE_ID and NEXUS_MOD_ID variables and the NEXUSMODS_API_KEY secret are set, uploads it to Nexus Mods.
 name: Build
 
 on:
@@ -67,3 +68,36 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.event.release.tag_name }}" "dist/$zip_name" --clobber
+
+      - name: Changelog for this version
+        id: notes
+        if: github.event_name == 'release' && vars.NEXUS_FILE_ID != ''
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # The "- " lines under "## <version>" in CHANGELOG.md.
+          notes="$(awk -v v="$VERSION" '/^## / { on = ($2 == v) ; next } on && /^- / { sub(/^- /, ""); print }' CHANGELOG.md)"
+          if [ -z "$notes" ]; then
+            echo "::error::CHANGELOG.md has no entries under \"## $VERSION\"."
+            exit 1
+          fi
+          {
+            echo "text<<CHANGELOG_END"
+            echo "$notes"
+            echo "CHANGELOG_END"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload to Nexus Mods
+        if: github.event_name == 'release' && vars.NEXUS_FILE_ID != ''
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ vars.NEXUS_FILE_ID }}
+          mod_id: ${{ vars.NEXUS_MOD_ID }}
+          filename: dist/${{ env.zip_name }}
+          version: ${{ steps.version.outputs.version }}
+          display_name: Event Filter
+          category: main
+          archive_existing_version: true
+          update_mod_version: true
+          changelog: ${{ steps.notes.outputs.text }}
