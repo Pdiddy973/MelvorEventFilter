@@ -30,7 +30,7 @@ Delete the folder mods\EventFilter.
 
 TESTED WITH
 -----------
-Melvor Idle 2 0.11.7 and Melvor Mod Loader 0.3.0.
+Melvor Idle 2 0.11.7-alpha and Melvor Mod Loader 0.2.0.
 
 This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by
 Pdiddy973.
