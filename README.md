@@ -2,7 +2,7 @@
 
 A mod for Melvor Idle 2 that keeps "*(Skill)* Stopped: Lack of resources available." out of Recent Events, for every skill. It adds a **Lack of Resources** tick box under the game's own ones in the events filter list. The box is unticked by default, which keeps those entries out.
 
-![The events filter list with the new "Lack of Resources" box under the game's own ones](docs/filter.png)
+![The events filter list with the new "Lack of Resources" box under the game's own ones](docs/nexus-main.png)
 
 Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
 
