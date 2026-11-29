@@ -1,4 +1,4 @@
-Event Filter 1.0.0  -  a mod for Melvor Idle 2
+Event Filter 0.1.0  -  a mod for Melvor Idle 2
 ==============================================
 
 Keeps "(Skill) Stopped - Lack of resources available." out of Recent Events, for every skill. Those
