@@ -53,7 +53,8 @@ jobs:
           zip_name="EventFilter-${{ steps.version.outputs.version }}.zip"
           (cd stage && zip -X "../dist/$zip_name" mods/EventFilter/EventFilter.dll mods/EventFilter/README.txt)
           entries="$(unzip -Z1 "dist/$zip_name" | sort | tr '\n' ' ')"
-          if [ "$entries" != "mods/EventFilter/EventFilter.dll mods/EventFilter/README.txt " ]; then
+          expected="$(printf '%s\n' mods/EventFilter/EventFilter.dll mods/EventFilter/README.txt | sort | tr '\n' ' ')"
+          if [ "$entries" != "$expected" ]; then
             echo "::error::The zip holds something unexpected: $entries"
             exit 1
           fi
