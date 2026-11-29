@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>EventFilter</AssemblyName>
     <RootNamespace>EventFilter</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>0.1.0</Version>
     <Product>Melvor Idle 2 Event Filter</Product>
     <AssemblyTitle>Event Filter</AssemblyTitle>
     <Description>Keeps "Stopped: Lack of resources available." out of Recent Events, with a tick box in the events filter list (requires Melvor Mod Loader).</Description>
