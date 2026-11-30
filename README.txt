@@ -1,4 +1,4 @@
-Event Filter 0.1.0  -  a mod for Melvor Idle 2
+Event Filter 0.2.0  -  a mod for Melvor Idle 2
 ==============================================
 
 Keeps "(Skill) Stopped - Lack of resources available." out of Recent Events, for every skill. Those
@@ -27,6 +27,13 @@ notifications); this mod only changes the Recent Events list.
 UNINSTALL
 ---------
 Delete the folder mods\EventFilter.
+
+LANGUAGES
+---------
+The mod's texts follow the game's language when the lang folder has a file for it, and are in
+English otherwise. To pick another language, put its code (de, fr, pt-BR...) in a file
+language.txt in mods\EventFilter. To add a language, copy lang\en.json, translate the text on
+the right of each line and send it in: https://github.com/Pdiddy973/MelvorEventFilter/issues
 
 TESTED WITH
 -----------
