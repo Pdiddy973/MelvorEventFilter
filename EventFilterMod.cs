@@ -93,7 +93,7 @@ public class EventFilterMod : IMod
         if (view == null || s_templateBox?.GetValue(view) is not CheckBox template || template.GetParent() is not Node list) return;
         var box = (CheckBox)template.Duplicate((int)(Node.DuplicateFlags.Groups | Node.DuplicateFlags.UseInstantiation));
         box.Name = "EventFilterLackOfResources";
-        box.Text = "Lack of Resources";
+        box.Text = Lang.T("Lack of Resources");
         box.SetPressedNoSignal(!_settings.HideLackOfResources);
         box.Toggled += on =>
         {
