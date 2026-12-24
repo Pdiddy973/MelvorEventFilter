@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>EventFilter</AssemblyName>
     <RootNamespace>EventFilter</RootNamespace>
-    <Version>0.3.0</Version>
+    <Version>0.2.0</Version>
     <Product>Melvor Idle 2 Event Filter</Product>
     <AssemblyTitle>Event Filter</AssemblyTitle>
     <Description>Keeps "Stopped: Lack of resources available." and "Hunting stopped due to no (trap) left in Bank." out of Recent Events, with a tick box in the events filter list (requires Melvor Mod Loader).</Description>
