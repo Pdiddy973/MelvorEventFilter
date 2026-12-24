@@ -1,9 +1,9 @@
-Event Filter 0.2.0  -  a mod for Melvor Idle 2
+Event Filter 0.3.0  -  a mod for Melvor Idle 2
 ==============================================
 
-Keeps "(Skill) Stopped - Lack of resources available." out of Recent Events, for every skill. Those
-entries are taken out of the game's event log as they come in, so they are not listed and do not count
-as unread.
+Keeps "(Skill) Stopped - Lack of resources available." out of Recent Events, for every skill,
+and "Hunting stopped due to no (trap) left in Bank." with them. Those entries are taken out of the
+game's event log as they come in, so they are not listed and do not count as unread.
 
 REQUIRES
 --------
