@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text.Json;
 using GamesByMalcs.Melvor2;
 using GamesByMalcs.Melvor2.Core;
+using GamesByMalcs.Melvor2.Entities.Hunting;
 using GamesByMalcs.Melvor2.EventLog;
 using GamesByMalcs.Melvor2.Localization;
 using Godot;
@@ -13,9 +14,10 @@ using MelvorModLoader;
 namespace EventFilter;
 
 /// <summary>
-/// Keeps "{Skill} Stopped: Lack of resources available." out of Recent Events. The entries are taken out of the
-/// game's event log as they come in, so they neither show nor count as unread. A tick box under the game's own
-/// ones in the events filter list switches this on and off; the choice is kept in settings.json next to the DLL.
+/// Keeps "{Skill} Stopped: Lack of resources available." and "Hunting stopped due to no {trap} left in Bank." out of
+/// Recent Events. The entries are taken out of the game's event log as they come in, so they neither show nor count
+/// as unread. A tick box under the game's own ones in the events filter list switches this on and off; the choice is
+/// kept in settings.json next to the DLL.
 /// </summary>
 public class EventFilterMod : IMod
 {
@@ -27,6 +29,7 @@ public class EventFilterMod : IMod
     static readonly FieldInfo? s_entryRemoved = typeof(EventLogManager).GetField("EntryRemoved", Private);
     static readonly MethodInfo? s_readChanged = typeof(EventLogManager).GetMethod("EntryIsReadChangedHandler", Private);
     static readonly MethodInfo? s_updateUnread = typeof(EventLogManager).GetMethod("UpdateUnreadCount", Private);
+    static readonly PropertyInfo? s_stoppedAction = typeof(ActionStoppedWithReasonEventLogEntry).GetProperty("Action", Private);
     static readonly PropertyInfo? s_templateBox = typeof(EventLogView).GetProperty("ItemLostBankFull", Private);
 
     ModContext _ctx = null!;
@@ -38,7 +41,7 @@ public class EventFilterMod : IMod
 
     public sealed class Settings
     {
-        /// <summary>True keeps the "Lack of resources" entries out of Recent Events.</summary>
+        /// <summary>True keeps the "Lack of resources" and "Hunting stopped" entries out of Recent Events.</summary>
         public bool HideLackOfResources { get; set; } = true;
     }
 
@@ -63,7 +66,10 @@ public class EventFilterMod : IMod
         try { if (_settings.HideLackOfResources) Filter(game.EventLog); } catch (Exception e) { Once("the event log could not be filtered: " + e.Message); }
     }
 
-    /// <summary>Takes every "Lack of resources" entry out of the log, as the game does with one that drops off the end.</summary>
+    /// <summary>True for a stopped Hunting action; having no trap left is the only reason the game logs for one.</summary>
+    static bool IsHunting(IEventLogEntry entry) => s_stoppedAction?.GetValue(entry) is HuntingActionComponent;
+
+    /// <summary>Takes every "Lack of resources" and "Hunting stopped" entry out of the log, as the game does with one that drops off the end.</summary>
     void Filter(EventLogManager log)
     {
         if (s_entries?.GetValue(log) is not List<IEventLogEntry> entries) return;
@@ -72,7 +78,8 @@ public class EventFilterMod : IMod
         for (int i = entries.Count - 1; i >= 0; i--)
         {
             IEventLogEntry entry = entries[i];
-            if (entry is not ActionStoppedWithReasonEventLogEntry || !reasons.Contains(entry.GetDescription())) continue;
+            if (entry is not ActionStoppedWithReasonEventLogEntry) continue;
+            if (!IsHunting(entry) && !reasons.Contains(entry.GetDescription())) continue;
             entries.RemoveAt(i);
             if (s_readChanged != null)
                 entry.IsReadChanged -= (EventHandler<ValueChangedEventArgs<bool>>)Delegate.CreateDelegate(typeof(EventHandler<ValueChangedEventArgs<bool>>), log, s_readChanged);

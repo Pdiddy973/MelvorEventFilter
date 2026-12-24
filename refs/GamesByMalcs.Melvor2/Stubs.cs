@@ -45,6 +45,13 @@ namespace GamesByMalcs.Melvor2.EventLog
     }
 }
 
+namespace GamesByMalcs.Melvor2.Entities.Hunting
+{
+    public class HuntingActionComponent
+    {
+    }
+}
+
 namespace GamesByMalcs.Melvor2.Localization
 {
     public class LocalizedString
