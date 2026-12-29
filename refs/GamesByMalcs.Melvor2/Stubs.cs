@@ -54,6 +54,10 @@ namespace GamesByMalcs.Melvor2.EventLog
     {
     }
 
+    public class RanchingAnimalGrownEventLogEntry
+    {
+    }
+
     public class RanchingAnimalDiedEventLogEntry
     {
     }

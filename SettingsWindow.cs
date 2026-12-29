@@ -83,6 +83,8 @@ sealed class SettingsWindow
             _settings.HideLackOfResources, on => _settings.HideLackOfResources = on));
         rows.AddChild(Row(Lang.T("Hunting: animal level ups"), Lang.T("An animal in the Hunting journal reached a new level."),
             _settings.HideHuntingAnimalLevelUps, on => _settings.HideHuntingAnimalLevelUps = on));
+        rows.AddChild(Row(Lang.T("Ranching: animals growing up"), Lang.T("An animal has grown into an adult."),
+            _settings.HideRanchingGrownUps, on => _settings.HideRanchingGrownUps = on));
         rows.AddChild(Row(Lang.T("Ranching: animal deaths"), Lang.T("An animal has lived its best life and passed away."),
             _settings.HideRanchingDeaths, on => _settings.HideRanchingDeaths = on));
         rows.AddChild(Row(Lang.T("Ranching: failed purchases"), Lang.T("An animal could not be bought again automatically because you cannot afford it."),

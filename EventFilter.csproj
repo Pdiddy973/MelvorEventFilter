@@ -3,10 +3,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>EventFilter</AssemblyName>
     <RootNamespace>EventFilter</RootNamespace>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <Product>Melvor Idle 2 Event Filter</Product>
     <AssemblyTitle>Event Filter</AssemblyTitle>
-    <Description>Keeps chosen messages out of Recent Events: lack of resources, Hunting animal level ups, Ranching animal deaths and failed purchases, each with its own switch in a settings window (requires Melvor Mod Loader).</Description>
+    <Description>Keeps chosen messages out of Recent Events: lack of resources, Hunting animal level ups, Ranching animals growing up, deaths and failed purchases, each with its own switch in a settings window (requires Melvor Mod Loader).</Description>
     <Copyright>Copyright (c) 2026 Pdiddy973. MIT License.</Copyright>
     <Nullable>enable</Nullable>
     <DebugType>none</DebugType>

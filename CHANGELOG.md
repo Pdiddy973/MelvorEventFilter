@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 - 2026-12-29
+- New filter, off by default: Ranching animals growing up ("(Animal) has grown into an adult.").
+
 ## 0.3.0 - 2026-12-29
 - The filters have their own window in the game's style, opened from the Mods menu in the top bar. The "Lack of Resources" tick box in the events filter list is gone; its setting is kept.
 - New filters, off by default: Hunting animal level ups, Ranching animal deaths, and Ranching failed purchases ("Failed to auto buy (animal). Cannot afford.").

@@ -16,8 +16,8 @@ namespace EventFilter;
 
 /// <summary>
 /// Keeps chosen messages out of Recent Events: actions that ran out of resources or traps, Hunting animal level ups,
-/// Ranching animal deaths and failed purchases. The entries are taken out of the game's event log as they come in, so
-/// they neither show nor count as unread. Each filter is switched in the mod's window (<see cref="SettingsWindow"/>);
+/// Ranching animals growing up, deaths and failed purchases. The entries are taken out of the game's event log as they
+/// come in, so they neither show nor count as unread. Each filter is switched in the mod's window (<see cref="SettingsWindow"/>);
 /// the choices are kept in settings.json next to the DLL.
 /// </summary>
 public class EventFilterMod : IMod
@@ -46,6 +46,9 @@ public class EventFilterMod : IMod
 
         /// <summary>True keeps "(animal) is now Level (n)" of Hunting out.</summary>
         public bool HideHuntingAnimalLevelUps { get; set; }
+
+        /// <summary>True keeps "(animal) has grown into an adult." of Ranching out.</summary>
+        public bool HideRanchingGrownUps { get; set; }
 
         /// <summary>True keeps "(animal) has lived their best life and passed away." of Ranching out.</summary>
         public bool HideRanchingDeaths { get; set; }
@@ -90,6 +93,7 @@ public class EventFilterMod : IMod
     {
         ActionStoppedWithReasonEventLogEntry => _settings.HideLackOfResources && (IsHunting(entry) || reasons.Contains(entry.GetDescription())),
         HuntingAnimalLevelUpEventLogEntry => _settings.HideHuntingAnimalLevelUps,
+        RanchingAnimalGrownEventLogEntry => _settings.HideRanchingGrownUps,
         RanchingAnimalDiedEventLogEntry => _settings.HideRanchingDeaths,
         RanchingFailedToAutoBuyAnimal => _settings.HideRanchingFailedPurchases,
         _ => false,
