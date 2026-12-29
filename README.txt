@@ -1,13 +1,12 @@
-Event Filter 0.2.0  -  a mod for Melvor Idle 2
+Event Filter 0.3.0  -  a mod for Melvor Idle 2
 ==============================================
 
-Keeps "(Skill) Stopped - Lack of resources available." out of Recent Events, for every skill,
-and "Hunting stopped due to no (trap) left in Bank." with them. Those entries are taken out of the
-game's event log as they come in, so they are not listed and do not count as unread.
+Keeps the messages you choose out of Recent Events. Those entries are taken out of the game's
+event log as they come in, so they are not listed and do not count as unread.
 
 REQUIRES
 --------
-Melvor Mod Loader 0.1.3 or newer (install it first).
+Melvor Mod Loader 0.2.0 or newer (install it first).
 
 INSTALL
 -------
@@ -16,10 +15,18 @@ files). The mod ends up in mods\EventFilter\EventFilter.dll. Start the game.
 
 HOW TO USE
 ----------
-Open Recent Events and press its filter button: under the game's own tick boxes there is one more,
-"Lack of Resources". Unticked (the default), those entries never reach the list. Tick it to let new ones
-through again; the ones already taken out do not come back. The choice is kept in settings.json next to
-the DLL.
+Press the Mods button in the game's top bar (or F1) and open "Event Filter". Tick a filter to
+keep its messages out of the list:
+
+- Lack of resources (ticked at first): "(Skill) Stopped - Lack of resources available." for every skill,
+  and "Hunting stopped due to no (trap) left in Bank."
+- Hunting, animal level ups: "(Animal) is now Level (n)"
+- Ranching, animal deaths: "(Animal) has lived their best life and passed away."
+- Ranching, failed purchases: "Failed to auto buy (animal). Cannot afford." The game logs nothing when
+  a purchase succeeds.
+
+Untick a filter to let new ones through again; the ones already taken out do not come back. The
+choices are kept in settings.json next to the DLL.
 
 The small pop-up the game shows when an action stops is a setting of the game itself (Settings,
 notifications); this mod only changes the Recent Events list.
