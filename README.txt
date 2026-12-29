@@ -1,4 +1,4 @@
-Event Filter 0.3.0  -  a mod for Melvor Idle 2
+Event Filter 0.3.1  -  a mod for Melvor Idle 2
 ==============================================
 
 Keeps the messages you choose out of Recent Events. Those entries are taken out of the game's
@@ -21,6 +21,7 @@ keep its messages out of the list:
 - Lack of resources (ticked at first): "(Skill) Stopped - Lack of resources available." for every skill,
   and "Hunting stopped due to no (trap) left in Bank."
 - Hunting, animal level ups: "(Animal) is now Level (n)"
+- Ranching, animals growing up: "(Animal) has grown into an adult."
 - Ranching, animal deaths: "(Animal) has lived their best life and passed away."
 - Ranching, failed purchases: "Failed to auto buy (animal). Cannot afford." The game logs nothing when
   a purchase succeeds.
