@@ -24,6 +24,16 @@ namespace GamesByMalcs.Melvor2.Core
     }
 }
 
+namespace GamesByMalcs.Melvor2.CustomControls
+{
+    public class PanelContainerPopup : PanelContainer
+    {
+        public event EventHandler? Closed { add => throw null!; remove => throw null!; }
+        public void Open() => throw null!;
+        public void Close() => throw null!;
+    }
+}
+
 namespace GamesByMalcs.Melvor2.EventLog
 {
     public interface IEventLogEntry
@@ -32,15 +42,27 @@ namespace GamesByMalcs.Melvor2.EventLog
         string GetDescription();
     }
 
+    public interface ICombiningEventLogEntry : IEventLogEntry
+    {
+    }
+
     public class ActionStoppedWithReasonEventLogEntry
     {
     }
 
-    public class EventLogManager
+    public class HuntingAnimalLevelUpEventLogEntry
     {
     }
 
-    public class EventLogView : Control
+    public class RanchingAnimalDiedEventLogEntry
+    {
+    }
+
+    public class RanchingFailedToAutoBuyAnimal
+    {
+    }
+
+    public class EventLogManager
     {
     }
 }

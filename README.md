@@ -1,10 +1,17 @@
 # Event Filter
 
-A mod for Melvor Idle 2 that keeps "*(Skill)* Stopped: Lack of resources available." out of Recent Events, for every skill, and "Hunting stopped due to no *(trap)* left in Bank." with them. It adds a **Lack of Resources** tick box under the game's own ones in the events filter list. The box is unticked by default, which keeps those entries out.
+A mod for Melvor Idle 2 that keeps the messages you choose out of Recent Events. Open its window from the **Mods** button in the game's top bar (or F1) > **Event Filter**, and tick the filters you want:
 
-![The events filter list with the new "Lack of Resources" box under the game's own ones](docs/nexus-main.png)
+| Filter | Messages it keeps out | At first |
+|:--|:--|:--|
+| Lack of resources | "*(Skill)* Stopped: Lack of resources available." for every skill, and "Hunting stopped due to no *(trap)* left in Bank." | Ticked |
+| Hunting: animal level ups | "*(Animal)* is now Level *(n)*" | Unticked |
+| Ranching: animal deaths | "*(Animal)* has lived their best life and passed away." | Unticked |
+| Ranching: failed purchases | "Failed to auto buy *(animal)*. Cannot afford." (the game logs nothing when a purchase succeeds) | Unticked |
 
-Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
+![The Event Filter window: a tick box for each kind of message](docs/event-filter-window.png)
+
+Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.2.0 or newer.
 
 ## Install
 
@@ -17,9 +24,9 @@ To uninstall, delete `mods\EventFilter`.
 <details>
 <summary>How it works</summary>
 
-Every recipe skill (Smithing, Fletching, Cooking, Herblore and the rest) logs the same "Lack of resources available." text when it runs out of materials. Four times a second the mod removes those entries from the game's event log, the same way the game drops entries past its limit of 100. They are not listed, do not count as unread, and do not push other events off the list. Entries that were removed do not come back when the box is ticked. The choice is kept in `mods\EventFilter\settings.json`.
+Every recipe skill (Smithing, Fletching, Cooking, Herblore and the rest) logs the same "Lack of resources available." text when it runs out of materials. Hunting level ups, Ranching deaths and failed purchases each have a kind of entry of their own. Four times a second the mod removes the entries whose filter is ticked from the game's event log, the same way the game drops entries past its limit of 100. They are not listed, do not count as unread, and do not push other events off the list while you play. The mod waits while the game works out offline progress, so until that is done they do count towards the 100. Entries that were removed do not come back when the filter is unticked. The choices are kept in `mods\EventFilter\settings.json`.
 
-The match uses the game's own text and its translation, so other languages work too. Hunting names the trap in its text, so those entries are recognised by the action that stopped instead. Everything else Hunting logs (level ups, rare species, bait running out) still shows.
+The match for a lack of resources uses the game's own text and its translation, and the others do not look at the text, so other languages work too. Everything else Hunting and Ranching log (rare species, bait running out, animals growing up, not being fed or falling sick) still shows.
 
 The pop-up the game shows when an action stops has its own switch in the game's notification settings; this mod only changes the Recent Events list.
 

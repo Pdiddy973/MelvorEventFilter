@@ -1,3 +1,13 @@
 {
-  "Lack of Resources": "Lack of Resources"
+  "Event Filter": "Event Filter",
+  "Ticked messages are kept out of Recent Events. Messages already taken out do not come back.": "Ticked messages are kept out of Recent Events. Messages already taken out do not come back.",
+  "Lack of resources": "Lack of resources",
+  "An action stopped because the materials or Hunting traps ran out.": "An action stopped because the materials or Hunting traps ran out.",
+  "Hunting: animal level ups": "Hunting: animal level ups",
+  "An animal in the Hunting journal reached a new level.": "An animal in the Hunting journal reached a new level.",
+  "Ranching: animal deaths": "Ranching: animal deaths",
+  "An animal has lived its best life and passed away.": "An animal has lived its best life and passed away.",
+  "Ranching: failed purchases": "Ranching: failed purchases",
+  "An animal could not be bought again automatically because you cannot afford it.": "An animal could not be bought again automatically because you cannot afford it.",
+  "Close": "Close"
 }
