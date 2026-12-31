@@ -1,6 +1,49 @@
 # Event Filter
 
-A mod for Melvor Idle 2 that keeps the messages you choose out of Recent Events. Open its window from the **Mods** button in the game's top bar (or F1) > **Event Filter**, and tick the filters you want:
+![Event Filter: choose which messages stay out of Recent Events](docs/nexus-main.png)
+
+Keeps the messages you choose out of Recent Events in Melvor Idle 2. Open Event Filter from the Mods button in the game's top bar (or F1) and tick the ones you do not want to see.
+
+## Features
+
+- Lack of resources: "Stopped: Lack of resources available." for every skill, and Hunting running out of traps. This is the only filter that is on at first.
+- Hunting: animal level ups.
+- Ranching: animals growing up.
+- Ranching: animal deaths.
+- Ranching: failed purchases.
+
+![The Event Filter window: a tick box for each kind of message](docs/event-filter-window.png)
+
+## Notes
+
+- Filtered messages are not listed and do not count as unread.
+- Messages that were already filtered do not come back when you untick a filter. Only new ones show.
+- The pop-up when an action stops is a setting of the game itself. This mod only changes Recent Events.
+- Works in every language the game supports.
+
+## Install
+
+1. Install [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.2.0 or newer.
+2. Download `EventFilter-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorEventFilter/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/73).
+3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\EventFilter\EventFilter.dll`.
+4. Start the game.
+
+To uninstall, delete `mods\EventFilter`.
+
+## Links
+
+- [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/73)
+- [Releases](https://github.com/Pdiddy973/MelvorEventFilter/releases)
+- [Report a problem](https://github.com/Pdiddy973/MelvorEventFilter/issues)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## More
+
+<details>
+<summary>How it works</summary>
 
 | Filter | Messages it keeps out | At first |
 |:--|:--|:--|
@@ -9,21 +52,6 @@ A mod for Melvor Idle 2 that keeps the messages you choose out of Recent Events.
 | Ranching: animals growing up | "*(Animal)* has grown into an adult." | Unticked |
 | Ranching: animal deaths | "*(Animal)* has lived their best life and passed away." | Unticked |
 | Ranching: failed purchases | "Failed to auto buy *(animal)*. Cannot afford." (the game logs nothing when a purchase succeeds) | Unticked |
-
-![The Event Filter window: a tick box for each kind of message](docs/event-filter-window.png)
-
-Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.2.0 or newer.
-
-## Install
-
-1. Install Melvor Mod Loader.
-2. Download `EventFilter-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorEventFilter/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/73).
-3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\EventFilter\EventFilter.dll`.
-
-To uninstall, delete `mods\EventFilter`.
-
-<details>
-<summary>How it works</summary>
 
 Every recipe skill (Smithing, Fletching, Cooking, Herblore and the rest) logs the same "Lack of resources available." text when it runs out of materials. Hunting level ups and Ranching's growing up, deaths and failed purchases each have a kind of entry of their own. Four times a second the mod removes the entries whose filter is ticked from the game's event log, the same way the game drops entries past its limit of 100. They are not listed, do not count as unread, and do not push other events off the list while you play. The mod waits while the game works out offline progress, so until that is done they do count towards the 100. Entries that were removed do not come back when the filter is unticked. The choices are kept in `mods\EventFilter\settings.json`.
 
@@ -77,9 +105,9 @@ The mod uses a few private parts of the game's event log. If a game update renam
 
 </details>
 
-## Made with Claude
+## Credits
 
-This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by Pdiddy973.
+Made with the help of Claude, Anthropic's AI assistant. Built on Melvor Mod Loader by falorfrozen.
 
 ## License
 
